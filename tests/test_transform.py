@@ -23,3 +23,31 @@ class Tests(unittest.TestCase):
         self.assertEqual(t.format_tokens(1000), "1.00K")
         self.assertEqual(t.format_tokens(0), "0")
         self.assertEqual(t.format_tokens(None), "—")
+
+    def test_daily_cost_and_model_units(self):
+        result = t.summarize({
+            "totals": {"total_tokens": 1500000000},
+            "best_day": {"date": "2026-12-29", "estimated_cost_usd": 242.8049},
+            "daily_trend": [{"date": "2026-12-28", "total_tokens": 1000000},
+                            {"date": "2026-12-29", "total_tokens": 1499000000},
+                            {"date": "2026-12-30", "total_tokens": 0}],
+            "models": {"breakdown": [{"model_name": "large", "total_tokens": 1500000000}]}
+        })
+        self.assertEqual(result["tokens_display"], "1.50B")
+        self.assertEqual(result["models"][0]["tokens_display"], "1.50B")
+        self.assertEqual([d["cost_display"] for d in result["daily"]], ["—", "$242.80", "$0.00"])
+        self.assertEqual(result["daily"][0]["tokens_display"], "1.00M")
+
+    def test_week_month_and_streaks(self):
+        week = {"totals": {"total_tokens": 100, "estimated_cost_usd": 2},
+                "daily_trend": [{"date": "2026-12-29", "total_tokens": 100},
+                                {"date": "2026-12-30", "total_tokens": 0}]}
+        month = {"totals": {"total_tokens": 2000000000, "estimated_cost_usd": 20, "active_days": 29},
+                 "streak": {"current_days": 29, "longest_days": 29}}
+        result = t.combine(week, month)
+        self.assertEqual(result["month_tokens_display"], "2.00B")
+        self.assertEqual(result["month_streak"], 29)
+        self.assertEqual(result["month_longest_streak"], 29)
+        self.assertEqual([day["bar_height"] for day in result["daily"]], [52, 0])
+        with self.assertRaises(ValueError):
+            t.combine(week, {})
