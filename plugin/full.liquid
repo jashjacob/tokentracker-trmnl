@@ -1,23 +1,24 @@
-<div class="layout layout--col">
-  <div class="title_bar"><span class="title">TokenTracker</span><span class="instance">{{ profile_name | escape }}</span></div>
+<div class="layout"><div class="flex flex--col w--full h--full gap--small">
+
   <div class="grid grid--cols-3">
     <div><div class="label">This week</div><div class="value value--small lg:value--large lg:portrait:value--base">{{ tokens_display }}</div><div class="label">USD {{ cost }}</div></div>
     <div><div class="label">This month</div><div class="value value--small lg:value--large lg:portrait:value--base">{{ month_tokens_display }}</div><div class="label">USD {{ month_cost }}</div></div>
     <div><div class="label">Monthly streak</div><div class="value value--small lg:value--large lg:portrait:value--base">{{ month_streak }} days</div><div class="label">Best {{ month_longest_streak }} days</div></div>
   </div>
-  <div class="label">Daily tokens · this week</div>
-  <div class="flex grow h--min-0 w--full gap--small">
-    {% for day in daily %}
-    <div class="flex flex--col grow h--full flex--bottom">
-      <div class="grow w--full flex flex--bottom"><div class="w--full bg--black" style="height:{{ day.bar_percent }}%"></div></div>
-      <div class="label">{{ day.tokens_display }}</div><div class="label">{{ day.date | date: '%a' }}</div>
-    </div>
-    {% endfor %}
-  </div>
+<div class="label lg:label--large">Weekly activity</div>
+<div class="grid grid--cols-7 grow h--min-0 w--full gap--small">
+{% for day in daily %}
+<div class="flex flex--col h--full w--full flex--bottom">
+<div class="grow w--full flex flex--bottom"><div class="w--full bg--black" style="height:{{ day.bar_percent }}%"></div></div>
+<div class="label lg:label--large">{{ day.date | date: '%a' }}</div>
+</div>
+{% endfor %}
+</div>
   <div class="label">Top models · this week</div>
   <div class="grid grid--cols-2 lg:portrait:grid--cols-1">
     {% for model in models limit:4 %}
     <div class="flex flex--row flex--between w--full"><span class="title title--small lg:title--large">{{ model.model_name | escape }}</span><span class="label">{{ model.tokens_display }}</span></div>
     {% endfor %}
   </div>
-</div>
+</div></div>
+<div class="title_bar"><span class="title">TokenTracker</span></div>

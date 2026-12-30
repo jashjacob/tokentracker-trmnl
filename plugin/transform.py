@@ -47,7 +47,9 @@ def summarize(data):
     for day in daily:
         day["bar_height"] = round(52 * (day["total_tokens"] or 0) / peak)
         day["bar_percent"] = round(100 * (day["total_tokens"] or 0) / peak, 2)
+    sparkline = "".join("▁▂▃▄▅▆▇█"[min(7, int(7 * (d["total_tokens"] or 0) / peak))] if d["total_tokens"] else "·" for d in daily)
     return {
+        "sparkline": sparkline,
         "profile_name": (data.get("user") or {}).get("display_name", "TokenTracker"),
         "rank": (data.get("user") or {}).get("rank"),
         "tokens": totals.get("total_tokens"),
