@@ -1,0 +1,5 @@
+<div class="layout"><div class="title">TokenTracker</div><div class="label">This week</div>
+<div class="value">{{ tokens }}</div><div class="description">Tokens</div>
+<div class="value">${{ cost }}</div><div class="description">Estimated cost</div>
+{% for model in models limit:3 %}<div class="label" data-clamp="2">{{ model.model_name | escape }}</div><div class="description">{{ model.total_tokens }} tokens</div>{% endfor %}</div>
+<div class="title_bar"><span class="title">TokenTracker</span></div>

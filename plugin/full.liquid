@@ -1,0 +1,32 @@
+<style>
+.tt {font-family:Arial,sans-serif;color:#111;height:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:10px}
+.tt-head,.tt-metrics,.tt-models {display:flex;justify-content:space-between;gap:12px}
+.tt-head {border-bottom:3px solid #111;align-items:baseline;padding-bottom:8px}
+.tt-brand {font-size:28px;font-weight:800}
+.tt-label {font-size:11px;font-weight:bold;text-transform:uppercase}
+.tt-value {font-size:32px;font-weight:700;line-height:1.2}
+.tt-metric,.tt-model {flex:1;min-width:0}
+.tt-chart,.tt-models {border-top:1px solid #111;padding-top:8px}
+.tt-bars {display:flex;align-items:end;height:95px;gap:8px}
+.tt-day {flex:1;text-align:center;font-size:10px}
+.tt-track {height:75px;display:flex;align-items:end;justify-content:center;border-bottom:1px solid #111}
+.tt-bar {width:70%;background:#222}
+.tt-name {font-size:14px;font-weight:700;overflow-wrap:anywhere}
+.tt-foot {margin-top:auto;border-top:1px solid #111;font-size:11px}
+</style>
+<div class="layout"><div class="tt">
+<div class="tt-head"><span class="tt-brand">TokenTracker</span><span class="tt-label">{{ profile_name | escape }} · Week</span></div>
+<div class="tt-metrics">
+<div class="tt-metric"><div class="tt-label">Tokens</div><div class="tt-value">{{ tokens }}</div></div>
+<div class="tt-metric"><div class="tt-label">Estimated cost</div><div class="tt-value">${{ cost }}</div></div>
+<div class="tt-metric"><div class="tt-label">Rank</div><div class="tt-value">#{{ rank | default: '—' }}</div></div>
+</div>
+<div class="tt-chart"><div class="tt-label">Daily tokens</div>
+{% assign peak = 1 %}{% for day in daily %}{% if day.total_tokens > peak %}{% assign peak = day.total_tokens %}{% endif %}{% endfor %}
+<div class="tt-bars">{% for day in daily %}
+<div class="tt-day"><div class="tt-track"><div class="tt-bar" style="height:{{ day.total_tokens | times: 72 | divided_by: peak }}px"></div></div>{{ day.date | date: '%a' }}</div>
+{% endfor %}</div></div>
+<div class="tt-models">{% for model in models limit:4 %}<div class="tt-model"><div class="tt-name" data-clamp="2">{{ model.model_name | escape }}</div><div class="tt-label">{{ model.total_tokens }} tokens</div></div>{% endfor %}</div>
+<div class="tt-foot">Streak {{ streak }} days · {{ active_days }} active days this week</div>
+</div></div>
+<div class="title_bar"><span class="title">TokenTracker Usage</span></div>

@@ -1,0 +1,16 @@
+---
+name: TokenTracker Usage
+strategy: polling
+refresh_interval: 60
+polling_url: ''
+polling_headers: ''
+polling_verb: GET
+no_screen_padding: 'no'
+dark_mode: 'no'
+serverless_language: python
+custom_fields:
+  - keyname: profile
+    name: TokenTracker profile
+    field_type: string
+    description: Public TokenTracker profile URL or UUID
+    optional: false
