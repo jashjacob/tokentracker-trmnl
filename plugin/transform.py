@@ -46,6 +46,7 @@ def summarize(data):
     peak = max([d["total_tokens"] or 0 for d in daily] + [1])
     for day in daily:
         day["bar_height"] = round(52 * (day["total_tokens"] or 0) / peak)
+        day["bar_percent"] = round(100 * (day["total_tokens"] or 0) / peak, 2)
     return {
         "profile_name": (data.get("user") or {}).get("display_name", "TokenTracker"),
         "rank": (data.get("user") or {}).get("rank"),

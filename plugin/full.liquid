@@ -1,40 +1,23 @@
-<style>
-.tt{font-family:Arial,sans-serif;color:#111;box-sizing:border-box;display:flex;flex-direction:column;gap:18px;width:100vw;height:100vh;padding:20px 24px}
-.tt *{box-sizing:border-box}
-.tt-head,.tt-summary,.tt-models{display:grid;gap:12px}
-.tt-head{grid-template-columns:1fr auto;align-items:baseline;border-bottom:3px solid #111;padding-bottom:5px}
-.tt-brand{font-size:38px;font-weight:800;letter-spacing:-1px}
-.tt-label{font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:.6px}
-.tt-summary{grid-template-columns:1fr 1fr .8fr}
-.tt-card{min-width:0;border-right:1px solid #777;padding-right:8px}
-.tt-card:last-child{border:0}
-.tt-number{font-size:42px;font-weight:800;line-height:1.12;white-space:nowrap;letter-spacing:-.8px}
-.tt-detail{font-size:19px;line-height:1.35;white-space:nowrap}
-.tt-chart,.tt-model-section{border-top:1px solid #111;padding-top:6px}
-.tt-bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:5px}
-.tt-day{text-align:center;min-width:0;font-size:16px;line-height:1.3}
-.tt-track{height:100px;display:flex;align-items:flex-end;justify-content:center;border-bottom:1px solid #111}
-.tt-bar{width:64%;background:#222}
-.tt-usage{font-size:18px;font-weight:700;white-space:nowrap}
-.tt-cost{font-size:15px;white-space:nowrap}
-.tt-models{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px;margin-top:4px}
-.tt-model{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;font-size:21px;align-items:baseline;border-bottom:1px dotted #aaa;padding:7px 0}
-.tt-name{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tt-foot{margin-top:auto;border-top:1px solid #111;padding-top:4px;font-size:15px}
-</style>
-<div class="tt">
-<div class="tt-head"><span class="tt-brand">TokenTracker</span><span class="tt-label">{{ profile_name | escape }} · #{{ rank | default: '—' }}</span></div>
-<div class="tt-summary">
-<div class="tt-card"><div class="tt-label">This week</div><div class="tt-number">{{ tokens_display }}</div><div class="tt-detail">Tokens · ${{ cost }}</div></div>
-<div class="tt-card"><div class="tt-label">This month</div><div class="tt-number">{{ month_tokens_display }}</div><div class="tt-detail">Tokens · ${{ month_cost }}</div></div>
-<div class="tt-card"><div class="tt-label">Monthly streak</div><div class="tt-number">{{ month_streak | default: '—' }} days</div><div class="tt-detail">Best {{ month_longest_streak | default: '—' }} days</div></div>
-</div>
-<div class="tt-chart"><div class="tt-label">Daily usage · this week</div>
-<div class="tt-bars">{% for day in daily %}
-<div class="tt-day"><div class="tt-track"><div class="tt-bar" style="height:{{ day.bar_height }}px"></div></div>
-<div class="tt-usage">{{ day.tokens_display }}</div><div class="tt-cost">{{ day.cost_display }}</div>{{ day.date | date: '%a' }}</div>
-{% endfor %}</div></div>
-<div class="tt-model-section"><div class="tt-label">Top models · this week</div>
-<div class="tt-models">{% for model in models limit:4 %}<div class="tt-model"><span class="tt-name">{{ model.model_name | escape }}</span><span>{{ model.tokens_display }}</span></div>{% endfor %}</div></div>
-<div class="tt-foot">{{ month_active_days }} active days this month · Estimated costs in USD · — unavailable</div>
+<div class="layout layout--col">
+  <div class="title_bar"><span class="title">TokenTracker</span><span class="instance">{{ profile_name | escape }}</span></div>
+  <div class="grid grid--cols-3">
+    <div><div class="label">This week</div><div class="value value--small lg:value--large lg:portrait:value--base">{{ tokens_display }}</div><div class="label">USD {{ cost }}</div></div>
+    <div><div class="label">This month</div><div class="value value--small lg:value--large lg:portrait:value--base">{{ month_tokens_display }}</div><div class="label">USD {{ month_cost }}</div></div>
+    <div><div class="label">Monthly streak</div><div class="value value--small lg:value--large lg:portrait:value--base">{{ month_streak }} days</div><div class="label">Best {{ month_longest_streak }} days</div></div>
+  </div>
+  <div class="label">Daily tokens · this week</div>
+  <div class="flex grow h--min-0 w--full gap--small">
+    {% for day in daily %}
+    <div class="flex flex--col grow h--full flex--bottom">
+      <div class="grow w--full flex flex--bottom"><div class="w--full bg--black" style="height:{{ day.bar_percent }}%"></div></div>
+      <div class="label">{{ day.tokens_display }}</div><div class="label">{{ day.date | date: '%a' }}</div>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="label">Top models · this week</div>
+  <div class="grid grid--cols-2 lg:portrait:grid--cols-1">
+    {% for model in models limit:4 %}
+    <div class="flex flex--row flex--between w--full"><span class="title title--small lg:title--large">{{ model.model_name | escape }}</span><span class="label">{{ model.tokens_display }}</span></div>
+    {% endfor %}
+  </div>
 </div>

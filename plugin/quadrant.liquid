@@ -1,14 +1,7 @@
-<style>
-.tt-small{box-sizing:border-box;width:100vw;height:100vh;padding:18px 22px;font-family:Arial,sans-serif;color:#111;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
-.tt-small *{box-sizing:border-box}
-.tt-small .t-head{font-size:26px;font-weight:800;border-bottom:3px solid #111;padding-bottom:6px}
-.tt-small .t-label{font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:1px}
-.tt-small .t-num{font-size:38px;font-weight:800;line-height:1.1;white-space:nowrap}
-.tt-small .t-sub{font-size:17px}
-.tt-small .t-row{display:flex;gap:16px;justify-content:space-between}
-.tt-small .t-cell{flex:1;min-width:0}
-.tt-small .t-rule{border-top:1px solid #111;padding-top:6px}
-</style>
-<div class="tt-small"><div class="t-head">TokenTracker</div>
-<div><div class="t-label">Monthly streak</div><div class="t-num">{{ month_streak }} days</div><div class="t-sub">Best {{ month_longest_streak }} days</div></div>
-<div class="t-rule"><div class="t-label">This month</div><div class="t-num">{{ month_tokens_display }}</div><div class="t-sub">Tokens · USD {{ month_cost }}</div></div></div>
+<div class="layout layout--col">
+  <div class="title_bar"><span class="title">TokenTracker</span></div>
+  <div class="label">Monthly streak</div><div class="value value--small lg:value--large">{{ month_streak }} days</div>
+  <div class="label hidden lg:block">Best {{ month_longest_streak }} days</div>
+  <div class="label">This month</div><div class="value value--small lg:value--large">{{ month_tokens_display }}</div>
+  <div class="label">USD {{ month_cost }}</div>
+</div>
