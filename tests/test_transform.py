@@ -17,3 +17,9 @@ class Tests(unittest.TestCase):
         self.assertEqual(result["tokens"], 42)
         self.assertEqual(len(result["models"]), 4)
         self.assertNotIn("heatmap", result)
+
+    def test_token_display(self):
+        self.assertEqual(t.format_tokens(777530000), "777.53M")
+        self.assertEqual(t.format_tokens(1000), "1.00K")
+        self.assertEqual(t.format_tokens(0), "0")
+        self.assertEqual(t.format_tokens(None), "—")

@@ -15,6 +15,16 @@ def profile_id(value):
     return value.lower()
 
 
+def format_tokens(value):
+    if value is None:
+        return "—"
+    if value >= 1_000_000:
+        return f"{value / 1_000_000:.2f}M"
+    if value >= 1_000:
+        return f"{value / 1_000:.2f}K"
+    return str(value)
+
+
 def summarize(data):
     totals = data.get("totals") or {}
     models = (data.get("models") or {}).get("breakdown") or []
@@ -22,6 +32,7 @@ def summarize(data):
         "profile_name": (data.get("user") or {}).get("display_name", "TokenTracker"),
         "rank": (data.get("user") or {}).get("rank"),
         "tokens": totals.get("total_tokens"),
+        "tokens_display": format_tokens(totals.get("total_tokens")),
         "cost": round(totals["estimated_cost_usd"], 2) if totals.get("estimated_cost_usd") is not None else None,
         "active_days": totals.get("active_days"),
         "streak": (data.get("streak") or {}).get("current_days"),
