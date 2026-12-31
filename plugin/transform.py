@@ -44,9 +44,9 @@ def summarize(data):
     peak = max([d["total_tokens"] or 0 for d in daily] + [1])
     for index, day in enumerate(daily):
         day["bar_x"] = index * 100 + 15
-        day["bar_svg_height"] = round(100 * (day["total_tokens"] or 0) / peak, 2)
+        day["bar_svg_height"] = max(10, round(100 * day["total_tokens"] / peak, 2)) if day["total_tokens"] else 0
         day["bar_height"] = round(52 * (day["total_tokens"] or 0) / peak)
-        day["bar_percent"] = round(100 * (day["total_tokens"] or 0) / peak, 2)
+        day["bar_percent"] = max(10, round(100 * day["total_tokens"] / peak, 2)) if day["total_tokens"] else 0
     sparkline = "".join("▁▂▃▄▅▆▇█"[min(7, int(7 * (d["total_tokens"] or 0) / peak))] if d["total_tokens"] else "·" for d in daily)
     return {
         "sparkline": sparkline,
