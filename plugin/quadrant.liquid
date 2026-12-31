@@ -1,2 +1,25 @@
-<div class="layout"><div class="flex flex--col flex--evenly w--full h--full gap--small"><div class="w--full"><div class="label lg:label--large">Monthly streak</div><div class="value value--base lg:value--xxlarge lg:portrait:value--xlarge">{{ month_streak }} days</div></div><div class="w--full"><div class="label lg:label--large">This month</div><div class="value value--base lg:value--xxlarge lg:portrait:value--xlarge">{{ month_tokens_display }}</div><div class="label">USD {{ month_cost }}</div></div><div class="w--full"><div class="label lg:label--large">Weekly activity</div><div class="value value--small lg:value--large">{{ sparkline }}</div></div></div></div>
+<div class="layout">
+  <div class="flex flex--col w--full h--full gap--small">
+    <div class="grid grid--cols-2 lg:portrait:grid--cols-1 w--full">
+      <div class="w--full">
+        <div class="label lg:label--large">Monthly streak</div>
+        <div class="value value--small lg:value--large lg:portrait:value--xlarge">{{ month_streak }} <span class="label">days</span></div>
+      </div>
+      <div class="w--full">
+        <div class="label lg:label--large">This month</div>
+        <div class="value value--small lg:value--large lg:portrait:value--xlarge">{{ month_tokens_display }}</div>
+        <div class="label">USD {{ month_cost }}</div>
+      </div>
+    </div>
+    <div class="label lg:label--large w--full">Weekly activity</div>
+    <div class="grow h--min-0 w--full">
+  <svg viewBox="0 0 700 100" preserveAspectRatio="none" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-label="Daily token usage">
+    {% for day in daily %}<rect x="{{ day.bar_x }}" y="{{ 100 | minus: day.bar_svg_height }}" width="70" height="{{ day.bar_svg_height }}" fill="currentColor" />{% endfor %}
+  </svg>
+</div>
+<div class="grid grid--cols-7 w--full gap--small">
+  {% for day in daily %}<div class="flex flex--row flex--center-x w--full"><div class="label">{{ day.date | date: '%a' }}</div></div>{% endfor %}
+</div>
+  </div>
+</div>
 <div class="title_bar"><span class="title">TokenTracker</span></div>

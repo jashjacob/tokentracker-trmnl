@@ -1,6 +1,4 @@
-import json
 import re
-import urllib.request
 
 
 UUID = re.compile(r"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")
@@ -44,7 +42,9 @@ def summarize(data):
             "cost_display": f"${cost:.2f}" if cost is not None else ("$0.00" if tokens == 0 else "—"),
         })
     peak = max([d["total_tokens"] or 0 for d in daily] + [1])
-    for day in daily:
+    for index, day in enumerate(daily):
+        day["bar_x"] = index * 100 + 15
+        day["bar_svg_height"] = round(100 * (day["total_tokens"] or 0) / peak, 2)
         day["bar_height"] = round(52 * (day["total_tokens"] or 0) / peak)
         day["bar_percent"] = round(100 * (day["total_tokens"] or 0) / peak, 2)
     sparkline = "".join("▁▂▃▄▅▆▇█"[min(7, int(7 * (d["total_tokens"] or 0) / peak))] if d["total_tokens"] else "·" for d in daily)
@@ -61,20 +61,6 @@ def summarize(data):
         "models": [{**{k: m.get(k) for k in ("model_name", "total_tokens")},
                     "tokens_display": format_tokens(m.get("total_tokens"))} for m in models[:4]],
     }
-
-
-def fetch_profile(uid, period):
-    url = ("https://api.tokentracker.cc/functions/tokentracker-leaderboard-profile"
-           "?period=" + period + "&user_id=" + uid)
-    req = urllib.request.Request(url, headers={"Accept": "application/json", "User-Agent": "TokenTracker-TRMNL/1.0"})
-    with urllib.request.urlopen(req, timeout=5) as response:
-        raw = response.read(1_000_001)
-    if len(raw) > 1_000_000:
-        raise ValueError("Profile response too large")
-    data = json.loads(raw)
-    if (data.get("period") or {}).get("kind") != period:
-        raise ValueError("Unsupported TokenTracker period")
-    return data
 
 
 def combine(week, month):
@@ -95,5 +81,9 @@ def combine(week, month):
 
 def run(input):
     fields = (((input or {}).get("trmnl") or {}).get("plugin_settings") or {}).get("custom_fields_values") or {}
-    uid = profile_id(fields.get("profile"))
-    return combine(fetch_profile(uid, "week"), fetch_profile(uid, "month"))
+    profile_id(fields.get("profile"))
+    week = (input or {}).get("IDX_0") or {}
+    month = (input or {}).get("IDX_1") or {}
+    if (week.get("period") or {}).get("kind") != "week" or (month.get("period") or {}).get("kind") != "month":
+        raise ValueError("Expected weekly and monthly polling responses")
+    return combine(week, month)

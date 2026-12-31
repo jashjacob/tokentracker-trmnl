@@ -12,6 +12,19 @@ class Tests(unittest.TestCase):
         with self.assertRaises(ValueError):
             t.profile_id("https://example.com/")
 
+    def test_run_uses_polled_periods_for_any_profile(self):
+        week = {"period": {"kind": "week"}, "totals": {"total_tokens": 100},
+                "daily_trend": [{"date": "2026-12-29", "total_tokens": 100}]}
+        month = {"period": {"kind": "month"}, "totals": {"total_tokens": 200}}
+        for uid in ("11111111-2222-4333-8444-555555555555", "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee"):
+            for profile in (uid, "https://www.tokentracker.cc/u/" + uid + "?ref=readme"):
+                result = t.run({"trmnl": {"plugin_settings": {"custom_fields_values": {"profile": profile}}},
+                                "IDX_0": week, "IDX_1": month})
+                self.assertEqual(result["month_tokens_display"], "200")
+                self.assertEqual(result["daily"][0]["bar_svg_height"], 100)
+        with self.assertRaises(ValueError):
+            t.run({"trmnl": {"plugin_settings": {"custom_fields_values": {"profile": uid}}}})
+
     def test_summary(self):
         result = t.summarize({"totals": {"total_tokens": 42}, "models": {"breakdown": [{"model_name": str(i)} for i in range(20)]}, "heatmap": ["unused"]})
         self.assertEqual(result["tokens"], 42)

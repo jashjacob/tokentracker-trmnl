@@ -1,8 +1,11 @@
 ---
 name: TokenTracker Usage
+description: Weekly and monthly token usage
 strategy: polling
 refresh_interval: 60
-polling_url: ''
+polling_url: |-
+  https://api.tokentracker.cc/functions/tokentracker-leaderboard-profile?period=week&user_id={{ profile | split: '/u/' | last | split: '?' | first | split: '/' | first | strip }}
+  https://api.tokentracker.cc/functions/tokentracker-leaderboard-profile?period=month&user_id={{ profile | split: '/u/' | last | split: '?' | first | split: '/' | first | strip }}
 polling_headers: ''
 polling_verb: GET
 no_screen_padding: 'no'
