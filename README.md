@@ -2,6 +2,22 @@
 
 An unofficial TRMNL private plugin showing weekly and monthly TokenTracker usage, estimated cost, rank, daily token activity, top models and monthly streak. Requires a public TokenTracker profile.
 
+## Screenshots
+
+Generated TRMNL review previews showing example public profile data. Values vary by profile and refresh time.
+
+### Full · TRMNL X landscape
+
+![TokenTracker Full layout](docs/screenshots/full-x.png)
+
+### Half Vertical · TRMNL X portrait
+
+<img src="docs/screenshots/half-vertical-x-portrait.png" alt="TokenTracker Half Vertical layout" width="360">
+
+### Quadrant · TRMNL X landscape
+
+<img src="docs/screenshots/quadrant-x.png" alt="TokenTracker Quadrant layout" width="480">
+
 ## Install
 
 Build the flat import archive with `python3 scripts/build.py`, or download `tokentracker-trmnl.zip` from the repository. In TRMNL, open Plugins → Private Plugin → Import new. Enter your public profile URL or UUID in the TokenTracker profile field. Verify Strategy is Polling, both Polling URLs reference the profile field, Serverless is Python and refresh is hourly. The URLs are populated by the import settings; if editing an existing plugin, copy them from plugin/settings.yml and the Python from plugin/transform.py into the respective TRMNL editors, and update all four layouts. Save and Force Refresh, then add the desired layout to your playlist.
